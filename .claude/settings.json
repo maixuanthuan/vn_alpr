@@ -1,0 +1,47 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m pytest)",
+      "Bash(python -m pytest *)",
+      "Bash(git status)",
+      "Bash(git status *)",
+      "Bash(git diff)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)"
+    ],
+    "ask": [
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git switch *)",
+      "Bash(git checkout *)",
+      "Bash(git restore *)",
+      "Bash(git reset *)",
+      "Bash(git merge *)",
+      "Bash(git stash *)",
+      "Bash(git tag *)",
+      "Bash(pip *)",
+      "Bash(conda *)",
+      "Bash(rm *)",
+      "Bash(mv *)",
+      "Bash(python tools/*)",
+      "Bash(bash *)",
+      "Bash(./*)"
+    ],
+    "deny": [
+      "Bash(docker *)",
+      "Bash(docker-compose *)",
+      "Bash(ssh *)",
+      "Bash(scp *)",
+      "Bash(rsync *)",
+      "Bash(git push)",
+      "Bash(git push *)",
+      "Bash(git clean *)",
+      "Bash(crontab *)",
+      "Read(./.env)",
+      "Read(./certs/**)",
+      "Read(./secrets/**)",
+      "Edit(./models/**)"
+    ]
+  }
+}

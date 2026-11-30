@@ -1,0 +1,2 @@
+# Ghim phiên bản khi chốt thư viện, kèm lý do ở DECISIONS.md.
+pytest
