@@ -1,5 +1,5 @@
 # CONTEXT — vn_alpr
-Cập nhật: 2026-11-30 · Nhánh: main (chưa git init)
+Cập nhật: 2026-11-30 · Nhánh: main · đồng bộ github/main (ab3432b)
 Phần A đọc mỗi phiên; phần B tra khi cần. Ghi HIỆN TẠI, không ghi lịch sử. Dưới 150 dòng.
 
 ## A. ĐỌC MỖI PHIÊN
@@ -18,25 +18,27 @@ Phần A đọc mỗi phiên; phần B tra khi cần. Ghi HIỆN TẠI, không g
 - Video mẫu dùng để đo: ĐIỀN (cần đáp án, xem việc #3)
 
 ### Đang ở đây
-- Đã dựng xong code demo đủ 4 bước + tools/run_demo.py; 28 test xanh (đều dùng model giả).
-- Model đã tải, chạy trọn luồng trên GPU với video GIẢ (biển vẽ bằng putText): đọc đúng 30A-123.45.
-- CHƯA chạy trên video thật: chưa có video (docs/tasks/2026-11-30_demo.md).
+- Demo đủ 4 bước chạy trên GPU (env CUDA 12.1); 29 test xanh, đều dùng model giả.
+- Đã chạy trên video giả (đọc đúng) và 31 ảnh camera thật: ~23/30 biển đọc đúng (ƯỚC LƯỢNG bằng mắt của Claude, Thuận chưa xác nhận).
+- CHƯA chạy video thật: chưa có video (docs/tasks/2026-11-30_demo.md).
 
 ### Việc mở
 | # | Việc | Cỡ (S/M/L/Sự cố) | Trạng thái | Chờ ai, hạn nào |
 |---|---|---|---|---|
 | 1 | Chọn bộ dữ liệu biển VN để train, kiểm giấy phép từng bộ | M | Chưa làm | — |
 | 2 | Dựng bản demo 4 bước (tìm biển → theo dõi → đọc chữ → bỏ phiếu), vẽ lên video | L | Chạy được trên video giả, chưa có video thật | Thuận: bỏ video vào data/videos/ |
-| 8 | LD_LIBRARY_PATH của terminal trỏ vào env deepcv: vn_alpr đang ké cuDNN của deepcv. Tìm chỗ đặt (~/.bashrc hay activate.d của deepcv) | S | Đã rõ nguyên nhân, chưa sửa gốc, không gấp | Thuận kiểm ~/.bashrc |
 | 3 | Gán đáp án tay 1 đoạn 2–3 phút + script so tự động. Làm TRƯỚC lần tinh chỉnh đầu | S | Chưa làm | — |
 | 4 | Hỏi nhà giám sát chỉ tiêu bằng số (điền mục Tiêu chí xong) | S | Chưa hỏi | Thuận hỏi nhà giám sát, hạn: ĐIỀN |
 | 5 | Giấy phép AGPL của Ultralytics: mua giấy phép hay đổi model Apache. Bắt buộc trước khi lên production | M | Chưa làm | Hỏi công ty về chính sách giấy phép |
-| 6 | Tạo repo GitHub cá nhân `vn_alpr` (env và git init đã xong) | S | Chưa làm | Thuận |
 | 7 | Máy chạy production, độ phân giải video, số camera mỗi máy. Kiểm driver máy đó chạy được CUDA 12.1 | S | Chưa biết | ĐIỀN |
+| 8 | LD_LIBRARY_PATH của terminal trỏ vào env deepcv: vn_alpr đang ké cuDNN của deepcv. Tìm chỗ đặt (~/.bashrc hay activate.d của deepcv) | S | Đã rõ nguyên nhân, chưa sửa gốc, không gấp | Thuận kiểm ~/.bashrc |
+| 9 | OCR hay đọc thừa ký tự (51G678990, 599.94). Đo lại sau bỏ phiếu trên video; còn lỗi thì fine-tune OCR | M | Chờ video | — |
+| 10 | Góc camera: xe máy chạy về phía camera không có biển để đọc. Cần camera nhìn đuôi xe | S | Chưa hỏi | Thuận hỏi nhà giám sát |
+| 11 | Ghi đáp án 31 ảnh (data/images/dap_an.csv) + script so tự động: thay ước lượng bằng số đo thật (bước đầu của #3) | S | Chưa làm | Thuận ghi đáp án |
 Sự cố chưa rõ nguyên nhân ghi CHƯA RÕ NGUYÊN NHÂN, không xoá khi chưa rõ.
 
 ### Phiên tới làm gì
-- Chạy demo trên video thật (#2), xem bằng mắt theo mục "Phải thấy gì" trong docs/tasks/2026-11-30_demo.md. Tùy kết quả mới quyết có train hay không (#1).
+- Có video: chạy #2, đo bỏ phiếu sửa được bao nhiêu lỗi đọc (#9). Chưa có video: làm #11.
 
 ## B. TRA KHI CẦN
 ### Số đo hiện hành (giá trị · ngày · nguồn · cỡ mẫu)
@@ -56,4 +58,5 @@ Sự cố chưa rõ nguyên nhân ghi CHƯA RÕ NGUYÊN NHÂN, không xoá khi c
 - `conda activate vn_alpr`
 - `python tools/download_models.py`
 - `python tools/run_demo.py --source data/videos/<file>.mp4 --show`
+- `python tools/run_images.py` (ảnh trong data/images → out/images)
 - `python -m pytest tests/ -q`
