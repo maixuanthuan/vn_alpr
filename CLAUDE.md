@@ -4,11 +4,16 @@ Vì sao hệ như vậy: DESIGN.md. Quyết định cũ và thứ đã bỏ: DEC
 
 # Môi trường và lệnh kiểm
 - Mở Claude Code từ terminal đã `conda activate vn_alpr`.
-- Toàn bộ test: `python -m pytest tests/ -q` (ĐIỀN số test, thời gian khi có test đầu tiên).
+- Toàn bộ test: `python -m pytest tests/ -q` (28 test, ~0,2 giây; không cần model, không cần video).
+- Tải model (Thuận tự chạy, Claude bị cấm ghi models/): `python tools/download_models.py`.
+- Chạy demo: `python tools/run_demo.py --source data/videos/<file>.mp4 [--show]`.
 - Báo xong phải kèm lệnh test đã chạy và dòng kết quả cuối.
 
 # Bẫy: đọc code thì không thấy, sửa sai thì test vẫn có thể xanh
-- Chưa có code. Điền lại khi có code chạy được (mỗi bẫy kèm file:dòng).
+- OCR nhận ảnh numpy nhưng KHÔNG tự đổi màu: phải BGR→GRAY/RGB theo config model (vn_alpr/ocr.py, _prepare). Bỏ bước này test vẫn xanh vì test dùng OCR giả.
+- Chuỗi 5 số đuôi không phân biệt được ô tô "30A-123.45" với xe máy cũ "29H1-2345" (vn_alpr/plate_format.py, format_display). Chỉ sai phần hiển thị, bỏ phiếu không sai.
+- Env có cả opencv-python lẫn opencv-python-headless (headless do ultralytics kéo vào). Cài lại theo thứ tự khác thì cv2.imshow (--show) có thể hỏng. Kiểm: cv2.getBuildInformation() phải có GUI: QT5.
+- Test dùng detector và OCR giả. Toàn bộ test xanh KHÔNG có nghĩa là nhận dạng đúng trên video thật.
 - Nhìn video bằng mắt không phát hiện được "đúng thêm 2, sai thêm 2". Trước khi tinh chỉnh phải có đáp án + script so (CONTEXT.md, việc mở #3).
 
 # Quy ước
