@@ -19,13 +19,15 @@ Phần A đọc mỗi phiên; phần B tra khi cần. Ghi HIỆN TẠI, không g
 
 ### Đang ở đây
 - Đã dựng xong code demo đủ 4 bước + tools/run_demo.py; 28 test xanh (đều dùng model giả).
-- CHƯA chạy trên video thật, CHƯA nạp model thật: chưa có video, model chưa tải (docs/tasks/2026-11-30_demo.md).
+- Model đã tải, chạy trọn luồng trên GPU với video GIẢ (biển vẽ bằng putText): đọc đúng 30A-123.45.
+- CHƯA chạy trên video thật: chưa có video (docs/tasks/2026-11-30_demo.md).
 
 ### Việc mở
 | # | Việc | Cỡ (S/M/L/Sự cố) | Trạng thái | Chờ ai, hạn nào |
 |---|---|---|---|---|
 | 1 | Chọn bộ dữ liệu biển VN để train, kiểm giấy phép từng bộ | M | Chưa làm | — |
-| 2 | Dựng bản demo 4 bước (tìm biển → theo dõi → đọc chữ → bỏ phiếu), vẽ lên video | L | Code xong, chưa chạy thật | Thuận: tải model + bỏ video vào data/videos/ |
+| 2 | Dựng bản demo 4 bước (tìm biển → theo dõi → đọc chữ → bỏ phiếu), vẽ lên video | L | Chạy được trên video giả, chưa có video thật | Thuận: bỏ video vào data/videos/ |
+| 8 | LD_LIBRARY_PATH của terminal trỏ vào env deepcv, làm hỏng GPU của vn_alpr. Tìm chỗ đặt (~/.bashrc hay activate.d của deepcv) | S | Đã rõ nguyên nhân, chưa sửa gốc | Thuận kiểm ~/.bashrc |
 | 3 | Gán đáp án tay 1 đoạn 2–3 phút + script so tự động. Làm TRƯỚC lần tinh chỉnh đầu | S | Chưa làm | — |
 | 4 | Hỏi nhà giám sát chỉ tiêu bằng số (điền mục Tiêu chí xong) | S | Chưa hỏi | Thuận hỏi nhà giám sát, hạn: ĐIỀN |
 | 5 | Giấy phép AGPL của Ultralytics: mua giấy phép hay đổi model Apache. Bắt buộc trước khi lên production | M | Chưa làm | Hỏi công ty về chính sách giấy phép |
@@ -39,6 +41,10 @@ Sự cố chưa rõ nguyên nhân ghi CHƯA RÕ NGUYÊN NHÂN, không xoá khi c
 ## B. TRA KHI CẦN
 ### Số đo hiện hành (giá trị · ngày · nguồn · cỡ mẫu)
 - Máy dev: RTX A3000 Laptop 6 GB VRAM, 16 nhân CPU, 30 GB RAM · 2026-11-30 · nvidia-smi, nproc, free -h
+- Model (tải 2026-11-30, tools/download_models.py): models/vn-lp-y26/best.pt sha256=5f5095ecde08c4c1 (1 lớp: license_plate) · cct_s_v2_global.onnx sha256=384bbbd2cea3ef54 · config sha256=0335c74a305173bb (có 'Vietnam' trong plate_regions, tối đa 10 ký tự)
+- OCR: CUDA 1,74 ms/biển, CPU 9,19 ms/biển · 2026-11-30 · ảnh 60x200 ngẫu nhiên, 300 lần, A3000
+- OCR đọc đúng biển giả 1 dòng "30A12345" và 2 dòng "29H112345" (putText, ảnh sạch, KHÔNG đại diện biển thật) · 2026-11-30
+- Demo trên video giả 1280x720, 100 khung: 22,5 FPS (gồm cả khởi động; KHÔNG phải số đo FPS thật) · 2026-11-30
 - Video mẫu: khoảng 25–30 FPS (Thuận cho biết, chưa đo bằng lệnh), độ phân giải ĐIỀN
 
 ### Lệnh hay dùng

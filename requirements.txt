@@ -1,5 +1,6 @@
 # Ghim theo bản đã cài và chạy test xanh ngày 2026-11-30 (env vn_alpr, Python 3.11.18).
 ultralytics==8.4.222        # YOLO + ByteTrack. Giấy phép AGPL-3.0: xem việc mở #5 trong CONTEXT.md
+lap==0.5.14                 # ByteTrack cần; ultralytics không khai báo, thiếu thì nó tự pip install
 fast-plate-ocr[onnx-gpu]==1.1.0
 huggingface_hub==2.5.0      # chỉ dùng trong tools/download_models.py
 opencv-python==5.1.0.95

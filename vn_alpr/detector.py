@@ -12,6 +12,11 @@ class Detection:
 class PlateDetector:
     def __init__(self, weights: str, conf: float = 0.25, device: str | None = None,
                  tracker: str = "bytetrack.yaml"):
+        import os
+
+        # Ultralytics thiếu gói thì tự chạy pip install giữa lúc chạy (2026-11-30 nó tự cài 'lap').
+        # Tắt đi: env chỉ đổi khi người cài, theo requirements.txt.
+        os.environ.setdefault("YOLO_AUTOINSTALL", "false")
         from ultralytics import YOLO  # nhập muộn: test không cần model thì không phải nạp torch
 
         self.model = YOLO(weights)

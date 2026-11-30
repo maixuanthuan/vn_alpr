@@ -6,6 +6,7 @@ Ví dụ:
 """
 import argparse
 import logging
+import os
 import pathlib
 import sys
 import time
@@ -37,11 +38,24 @@ def parse_args(argv=None):
     return p.parse_args(argv)
 
 
+def warn_foreign_libs():
+    """LD_LIBRARY_PATH trỏ vào env conda khác thì torch nạp nhầm cuDNN và chết ở khung đầu
+    (gặp 2026-11-30: env deepcv có cuDNN 9.10, torch của vn_alpr cần 9.26)."""
+    ours = os.path.dirname(os.path.dirname(sys.executable))
+    for p in filter(None, os.environ.get("LD_LIBRARY_PATH", "").split(":")):
+        if "/envs/" in p and not p.startswith(ours):
+            logging.warning("LD_LIBRARY_PATH chứa thư viện của env khác: %s. GPU có thể lỗi cuDNN. "
+                            "Mở terminal mới, chỉ 'conda activate vn_alpr'.", p)
+            return
+
+
 def main(argv=None):
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     a = parse_args(argv)
-    pipe = Pipeline(PlateDetector(a.weights, conf=a.conf), PlateReader(a.ocr_model, model_dir=a.ocr_dir),
-                    PlateVoter(min_votes=a.min_votes))
+    warn_foreign_libs()
+    reader = PlateReader(a.ocr_model, model_dir=a.ocr_dir)
+    logging.info("OCR chạy trên: %s", reader.provider)
+    pipe = Pipeline(PlateDetector(a.weights, conf=a.conf), reader, PlateVoter(min_votes=a.min_votes))
     seen: dict[int, str] = {}  # mã xe -> biển, để in tổng kết cuối
     writer = None
     with VideoSource(a.source) as src:
