@@ -1,7 +1,12 @@
 # Ghim theo bản đã cài và chạy test xanh ngày 2026-11-30 (env vn_alpr, Python 3.11.18).
+# CUDA 12.1 (quyết định: DECISIONS.md 2026-11-30). torch lấy từ kho riêng của PyTorch:
+--extra-index-url https://download.pytorch.org/whl/cu121
+torch==2.5.1+cu121          # bản torch mới nhất còn build cho CUDA 12.1
+torchvision==0.20.1+cu121
 ultralytics==8.4.222        # YOLO + ByteTrack. Giấy phép AGPL-3.0: xem việc mở #5 trong CONTEXT.md
 lap==0.5.14                 # ByteTrack cần; ultralytics không khai báo, thiếu thì nó tự pip install
-fast-plate-ocr[onnx-gpu]==1.1.0
+fast-plate-ocr==1.1.0
+onnxruntime-gpu==1.22.0     # bản cho CUDA 12; 1.32 trên PyPI là CUDA 13. Dùng chung thư viện CUDA của torch
 huggingface_hub==2.5.0      # chỉ dùng trong tools/download_models.py
 opencv-python==5.1.0.95
 pytest==9.2.0

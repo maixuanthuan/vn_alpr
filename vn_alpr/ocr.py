@@ -8,7 +8,7 @@ import numpy as np
 def select_providers(device: str) -> list[str]:
     """Chọn bộ chạy cho onnxruntime. Bỏ TensorRT: máy dev không cài, để vào chỉ sinh lỗi rồi tự lùi.
 
-    Đo 2026-11-30 (A3000, 300 lần): CUDA 1,74 ms/biển, CPU 9,19 ms/biển.
+    Đo 2026-11-30 (A3000, 300 lần): CUDA 1,76 ms/biển (onnxruntime-gpu 1.22, CUDA 12.1), CPU 9,19 ms/biển.
     """
     if device == "cpu":
         return ["CPUExecutionProvider"]
@@ -28,7 +28,7 @@ class PlateReader:
         providers = select_providers(device)
         if "CUDAExecutionProvider" in providers and hasattr(ort, "preload_dlls"):
             # onnxruntime không tự tìm thư viện CUDA do pip cài (nvidia-cublas, cudnn...):
-            # thiếu dòng này thì báo "libcublasLt.so.13: cannot open shared object file"
+            # thiếu dòng này thì báo "libcublasLt.so.*: cannot open shared object file"
             # rồi lặng lẽ chạy CPU, chậm hơn ~5 lần.
             ort.preload_dlls()
         if model_dir:

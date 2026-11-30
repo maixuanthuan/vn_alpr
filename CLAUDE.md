@@ -13,7 +13,8 @@ Vì sao hệ như vậy: DESIGN.md. Quyết định cũ và thứ đã bỏ: DEC
 - OCR nhận ảnh numpy nhưng KHÔNG tự đổi màu: phải BGR→GRAY/RGB theo config model (vn_alpr/ocr.py, _prepare). Bỏ bước này test vẫn xanh vì test dùng OCR giả.
 - Chuỗi 5 số đuôi không phân biệt được ô tô "30A-123.45" với xe máy cũ "29H1-2345" (vn_alpr/plate_format.py, format_display). Chỉ sai phần hiển thị, bỏ phiếu không sai.
 - Env có cả opencv-python lẫn opencv-python-headless (headless do ultralytics kéo vào). Cài lại theo thứ tự khác thì cv2.imshow (--show) có thể hỏng. Kiểm: cv2.getBuildInformation() phải có GUI: QT5.
-- GPU chết "CUDNN_STATUS_SUBLIBRARY_LOADING_FAILED" = LD_LIBRARY_PATH trỏ vào env khác (deepcv có cuDNN 9.10). tools/run_demo.py có cảnh báo (warn_foreign_libs). Claude chạy lệnh GPU thì thêm `env -u LD_LIBRARY_PATH`.
+- LD_LIBRARY_PATH của terminal trỏ vào env deepcv: torch nạp cuDNN của deepcv thay vì của mình. Hiện chạy được vì cùng CUDA 12 (đo 2026-11-30), nhưng deepcv đổi là vn_alpr có thể chết "CUDNN_STATUS_SUBLIBRARY_LOADING_FAILED". tools/run_demo.py có cảnh báo (warn_foreign_libs). Claude chạy lệnh GPU thì thêm `env -u LD_LIBRARY_PATH`.
+- Cài thêm gói thì phải giữ torch 2.5.1+cu121, nếu không pip sẽ nâng torch lên bản CUDA 13 (pip install -r requirements.txt đã ghim sẵn).
 - OCR trên GPU cần ort.preload_dlls() (vn_alpr/ocr.py, __init__). Thiếu nó thì KHÔNG lỗi, chỉ lặng lẽ chạy CPU, chậm ~5 lần. Kiểm dòng log "OCR chạy trên: CUDAExecutionProvider".
 - Ultralytics tự pip install gói thiếu giữa lúc chạy; đã tắt bằng YOLO_AUTOINSTALL=false (vn_alpr/detector.py).
 - Test dùng detector và OCR giả. Toàn bộ test xanh KHÔNG có nghĩa là nhận dạng đúng trên video thật.
