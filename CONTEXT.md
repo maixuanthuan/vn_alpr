@@ -46,6 +46,10 @@ Sự cố chưa rõ nguyên nhân ghi CHƯA RÕ NGUYÊN NHÂN, không xoá khi c
 - OCR: CUDA 1,76 ms/biển, CPU 9,19 ms/biển · 2026-11-30 · ảnh 60x200 ngẫu nhiên, 300 lần, A3000
 - OCR đọc đúng biển giả 1 dòng "30A12345" và 2 dòng "29H112345" (putText, ảnh sạch, KHÔNG đại diện biển thật) · 2026-11-30
 - Demo trên video giả 1280x720, 100 khung, 1 biển: 38,3 FPS (gồm khởi động; KHÔNG phải FPS thật, video thật nhiều xe sẽ chậm hơn) · 2026-11-30, CUDA 12.1
+- Ảnh camera thật (data/images, 31 ảnh, đa số 2048x1080, có ảnh trùng) · 2026-11-30 · tools/run_images.py conf 0.25, đánh giá bằng mắt của Claude (ƯỚC LƯỢNG, Thuận chưa xác nhận):
+  33 khung tìm được = 30 biển thật + 3 nhận nhầm chữ/logo chèn trên video (định dạng VN loại được cả 3).
+  Trong 30 biển thật: ~23 đọc đúng, 4 đọc sai (3 trong số đó vẫn đúng định dạng nên hiện xanh), 3 không đọc ra (biển rộng ≤ ~55 px).
+  8 ảnh không tìm được biển: 4 ảnh ban đêm (đèn pha chói), 4 ảnh ban ngày xe máy chạy về phía camera (xe máy VN không có biển trước) hoặc ở quá xa.
 - Video mẫu: khoảng 25–30 FPS (Thuận cho biết, chưa đo bằng lệnh), độ phân giải ĐIỀN
 
 ### Lệnh hay dùng

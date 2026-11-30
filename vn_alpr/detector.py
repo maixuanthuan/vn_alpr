@@ -24,6 +24,13 @@ class PlateDetector:
         self.device = device
         self.tracker = tracker
 
+    def detect(self, frame) -> list[Detection]:
+        """Tìm biển trên một ảnh rời, không theo dõi (dùng cho ảnh tĩnh)."""
+        r = self.model.predict(frame, conf=self.conf, device=self.device, verbose=False)[0]
+        if r.boxes is None or len(r.boxes) == 0:
+            return []
+        return [Detection(None, tuple(b), c) for b, c in zip(r.boxes.xyxy.int().tolist(), r.boxes.conf.tolist())]
+
     def track(self, frame) -> list[Detection]:
         # persist=True: giữ trạng thái tracker giữa các lần gọi, mỗi lần gọi là một khung
         r = self.model.track(frame, persist=True, conf=self.conf, tracker=self.tracker,
